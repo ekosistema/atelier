@@ -116,7 +116,7 @@ trap 'echo "interrumpido"' INT   # INT: Ctrl+C
 
 `mktemp` evita carreras de ficheros temporales y el clásico fallo de escalada de `/tmp`. Evita a toda costa `rm -rf /tmp/$$`.
 
-## 🧮 Opciones de línea de comandos con `getopts` y aquí-docs
+## 🧮 Opciones de línea de comandos con `getopts` y here-docs
 
 ```bash
 usage() { echo "uso: $0 [-v] [-o salida] fichero"; exit 1; }
@@ -130,13 +130,13 @@ while getopts ":vo:" opt; do
 done
 shift $((OPTIND - 1))
 
-# Aquí-doc (<<) para generar texto con expansión de variables
+# Here-doc (<<) para generar texto con expansión de variables
 cat <<EOF > "$SALIDA"
 Config generada el $(date)
 usuario: $USER
 EOF
 
-# Aquí-string (<<<): pasa un string directamente al stdin de un comando
+# Here-string (<<<): pasa un string directamente al stdin de un comando
 grep ERROR <<< "$log"
 ```
 
